@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" type="text/css" href="styles.css?v=33">
+  <link rel="stylesheet" type="text/css" href="styles.css?v=34">
   <link rel="icon" type="image/jpeg" href="images/profile.jpg">
 </head>
 
@@ -36,9 +36,11 @@
         <p>
           Hi! I am a Ph.D. student at KAIST AI (<a href="https://davian.kaist.ac.kr/">DAVIAN Lab</a>),
           advised by <a href="https://sites.google.com/site/jaegulchoo">Jaegul Choo</a>.
+          Previously, I was a research intern at <a href="https://www.krafton.ai/">KRAFTON</a>,
+          where I mainly worked on <a href="https://www.nvidia.com/en-us/geforce/news/pubg-ally-ai-teammate-beta-available-now/">PUBG Ally</a>.
         </p>
         <p>
-          My research focuses on robot learning, in three directions:
+          These days, I mainly work on robotics. My research focuses on robot learning, in three directions:
           (i) <b>VLA and WAM Training</b> (<a href="https://aiclaudev.github.io/FUMA-projectpage/">FUMA</a>, <a href="https://godnpeter.github.io/PointmapVLA-projectpage/">PointmapVLA</a>):
           learning objectives and representations;
           (ii) <b>Reinforcement Learning</b> (<a href="https://aiclaudev.github.io/SVFM-projectpage/">SVFM</a>): RL for robots, including sim-to-real transfer
@@ -68,8 +70,7 @@
       <h4>News</h4>
     </div>
     <ul class="news">
-      <li><span class="news-date">[Dec 2026]</span><span class="news-text"><a href="https://aiclaudev.github.io/SVFM-projectpage/">SVFM</a> was accepted to <b>ICLR 2027</b>. <span class="news-badge">Project Lead</span></span></li>
-      <li><span class="news-date">[Dec 2026]</span><span class="news-text">Two more papers, <a href="https://godnpeter.github.io/PointmapVLA-projectpage/">PointmapVLA</a> and <a href="https://openreview.net/forum?id=XLQEZJpeZN">RECALL &amp; ROLL</a>, were accepted to <b>ICLR 2027</b>.</span></li>
+      <li class="news-celebrate"><span class="news-date">[Dec 2026]</span><span class="news-text"><button type="button" class="party" aria-label="Celebrate" title="Celebrate!" onclick="burstConfetti(this)">&#127881;</button> Three papers were accepted to <b>ICLR 2027</b>: <a href="https://aiclaudev.github.io/SVFM-projectpage/">SVFM</a> <span class="news-badge">First Author</span>, <a href="https://godnpeter.github.io/PointmapVLA-projectpage/">PointmapVLA</a>, and <a href="https://openreview.net/forum?id=XLQEZJpeZN">RECALL &amp; ROLL</a>.</span></li>
       <li><span class="news-date">[Nov 2026]</span><span class="news-text">Released the preprint of <a href="https://aiclaudev.github.io/FUMA-projectpage/">FUMA</a>, Future Matching for Vision-Language-Action Models. <span class="news-badge">Project Lead</span></span></li>
       <li><span class="news-date">[Oct 2026]</span><span class="news-text">Released the preprint of <a href="https://aiclaudev.github.io/SVFM-projectpage/">SVFM</a>, Soft-Value Flow Matching for Offline Reinforcement Learning. <span class="news-badge">Project Lead</span></span></li>
       <li><span class="news-date">[Oct 2026]</span><span class="news-text">Released the preprint of <a href="https://godnpeter.github.io/PointmapVLA-projectpage/">PointmapVLA</a>, Scaling Robot Learning with Robot-Centric Pointmaps.</span></li>
@@ -366,6 +367,49 @@ function toggleNews(btn) {
   btn.innerHTML = open ? 'Show less &#9652;' : 'Show more &#9662;';
 }
 showPubs('selected');
+
+/* Confetti for the ICLR 2027 news: once per visit, and again on each click of the party popper. */
+function burstConfetti(el) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var r = el.getBoundingClientRect();
+  var ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+  var cv = document.createElement('canvas');
+  cv.className = 'confetti-canvas';
+  var dpr = window.devicePixelRatio || 1;
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  document.body.appendChild(cv);
+  var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+  var colors = ['#1c7ed6', '#f59f00', '#e8590c', '#2f9e44', '#d6336c', '#7048e8'];
+  var ps = [];
+  for (var i = 0; i < 140; i++) {
+    var a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.1;
+    var v = 6 + Math.random() * 9;
+    ps.push({x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+             w: 5 + Math.random() * 5, h: 3 + Math.random() * 4,
+             rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4,
+             c: colors[i % colors.length], life: 0});
+  }
+  var t0 = performance.now();
+  (function frame(now) {
+    var t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ps.forEach(function (p) {
+      p.vy += 0.28; p.vx *= 0.985; p.vy *= 0.985;
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save(); ctx.globalAlpha = Math.max(0, 1 - t / 2.6);
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (t < 2.6) requestAnimationFrame(frame); else cv.remove();
+  })(t0);
+}
+window.addEventListener('load', function () {
+  var btn = document.querySelector('.news-celebrate .party');
+  if (!btn) return;
+  try { if (sessionStorage.getItem('iclr27-confetti')) return; sessionStorage.setItem('iclr27-confetti', '1'); } catch (e) {}
+  setTimeout(function () { burstConfetti(btn); }, 350);
+});
 </script>
 </body>
 

@@ -309,6 +309,52 @@ h4 {
   vertical-align: 1px;
 }
 
+.news-celebrate {
+  margin-left: -8px;
+  margin-right: -8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #fff4d6 0%, #fffaf0 60%, rgba(255, 255, 255, 0) 100%);
+}
+
+.party {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.1em;
+  line-height: 1;
+  cursor: pointer;
+  animation: party-pop 2.4s ease-in-out 0.3s 3;
+  transform-origin: 50% 80%;
+}
+
+.party:focus-visible {
+  outline: 2px solid #1764b8;
+  outline-offset: 2px;
+}
+
+@keyframes party-pop {
+  0%, 60%, 100% { transform: rotate(0) scale(1); }
+  10% { transform: rotate(-14deg) scale(1.2); }
+  20% { transform: rotate(12deg) scale(1.2); }
+  30% { transform: rotate(-8deg) scale(1.1); }
+  40% { transform: rotate(4deg) scale(1.05); }
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .party { animation: none; }
+}
+
 .news-toggle {
   background: none;
   border: 0;
