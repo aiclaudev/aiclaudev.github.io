@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" type="text/css" href="styles.css?v=34">
+  <link rel="stylesheet" type="text/css" href="styles.css?v=35">
   <link rel="icon" type="image/jpeg" href="images/profile.jpg">
 </head>
 
@@ -70,11 +70,11 @@
       <h4>News</h4>
     </div>
     <ul class="news">
-      <li class="news-celebrate"><span class="news-date">[Dec 2026]</span><span class="news-text"><button type="button" class="party" aria-label="Celebrate" title="Celebrate!" onclick="burstConfetti(this)">&#127881;</button> Three papers were accepted to <b>ICLR 2027</b>: <a href="https://aiclaudev.github.io/SVFM-projectpage/">SVFM</a> <span class="news-badge">First Author</span>, <a href="https://godnpeter.github.io/PointmapVLA-projectpage/">PointmapVLA</a>, and <a href="https://openreview.net/forum?id=XLQEZJpeZN">RECALL &amp; ROLL</a>.</span></li>
+      <li class="news-celebrate"><span class="news-date">[Dec 2026]</span><span class="news-text">Three papers were accepted to <b>ICLR 2027</b>: <a href="https://aiclaudev.github.io/SVFM-projectpage/">SVFM</a> <span class="news-badge">First Author</span>, <a href="https://godnpeter.github.io/PointmapVLA-projectpage/">PointmapVLA</a>, and <a href="https://openreview.net/forum?id=XLQEZJpeZN">RECALL &amp; ROLL</a>.</span></li>
       <li><span class="news-date">[Nov 2026]</span><span class="news-text">Released the preprint of <a href="https://aiclaudev.github.io/FUMA-projectpage/">FUMA</a>, Future Matching for Vision-Language-Action Models. <span class="news-badge">Project Lead</span></span></li>
       <li><span class="news-date">[Oct 2026]</span><span class="news-text">Released the preprint of <a href="https://aiclaudev.github.io/SVFM-projectpage/">SVFM</a>, Soft-Value Flow Matching for Offline Reinforcement Learning. <span class="news-badge">Project Lead</span></span></li>
       <li><span class="news-date">[Oct 2026]</span><span class="news-text">Released the preprint of <a href="https://godnpeter.github.io/PointmapVLA-projectpage/">PointmapVLA</a>, Scaling Robot Learning with Robot-Centric Pointmaps.</span></li>
-      <li class="news-celebrate"><span class="news-date">[Sep 2026]</span><span class="news-text"><button type="button" class="party" aria-label="Celebrate" title="Celebrate!" onclick="burstConfetti(this)">&#127881;</button> <a href="https://davian-robotics.github.io/PAM/">PAM</a> was accepted to <b>CoRL 2026</b>. <span class="news-badge">Project Lead</span></span></li>
+      <li class="news-celebrate"><span class="news-date">[Sep 2026]</span><span class="news-text"><a href="https://davian-robotics.github.io/PAM/">PAM</a> was accepted to <b>CoRL 2026</b>. <span class="news-badge">Project Lead</span></span></li>
       <li><span class="news-date">[Jul 2026]</span><span class="news-text">Released <a href="https://arxiv.org/abs/2607.20482">PersonaTrail</a> on arXiv.</span></li>
       <li><span class="news-date">[Feb 2026]</span><span class="news-text">Finished the research internship at KRAFTON AI.</span></li>
       <li class="news-more" hidden><span class="news-date">[Sep 2025]</span><span class="news-text">One paper was accepted to <b>NeurIPS 2025</b>.</span></li>
@@ -368,11 +368,9 @@ function toggleNews(btn) {
 }
 showPubs('selected');
 
-/* Confetti burst from a news party popper, on click. */
-function burstConfetti(el) {
+/* Confetti burst where a highlighted news item is clicked (links still just navigate). */
+function burstConfetti(ox, oy) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var r = el.getBoundingClientRect();
-  var ox = r.left + r.width / 2, oy = r.top + r.height / 2;
   var cv = document.createElement('canvas');
   cv.className = 'confetti-canvas';
   var dpr = window.devicePixelRatio || 1;
@@ -404,6 +402,12 @@ function burstConfetti(el) {
     if (t < 2.6) requestAnimationFrame(frame); else cv.remove();
   })(t0);
 }
+document.querySelectorAll('.news-celebrate').forEach(function (li) {
+  li.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    burstConfetti(e.clientX, e.clientY);
+  });
+});
 </script>
 </body>
 
